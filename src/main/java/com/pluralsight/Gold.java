@@ -5,9 +5,12 @@ public class Gold extends FixedAsset {
     public static double pricePerOunce = 3500;
 
     public Gold(double weight) {
-        super("Gold", weight * pricePerOunce);
+        super("Gold");
         this.weight = weight;
     }
 
-
+    @Override
+    public double getValue() {
+        return this.weight * pricePerOunce;
+    }
 }
