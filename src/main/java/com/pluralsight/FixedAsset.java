@@ -1,15 +1,18 @@
 package com.pluralsight;
 
-public abstract class Asset implements Valuable {
- private String name;
- private double marketValue;
+public abstract class FixedAsset implements Valuable {
+    protected String name;
+    protected double marketValue;
 
-    public Asset(String name, double marketValue) {
+
+    public FixedAsset(String name) {
         this.name = name;
-        this.marketValue = marketValue;
     }
 
-    public double getValue() {
-        return 0;
+    public FixedAsset(String name, double value) {
+        this.marketValue = value;
+        this.name = name;
     }
+
+    public abstract double getValue();
 }
