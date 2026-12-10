@@ -12,11 +12,22 @@ public class FinanceApplication {
         Jewelry jewelry1 = new Jewelry("Audemars Piguet", 24);
         House house1 = new House("Turks house", 500_000, 1999, 30_000, 7);
 
-        
-        // try to deposit money into both accounts
-        System.out.println(account1.getValue());
-        account1.deposit(100);
-        System.out.println(account1.getValue());
-//        account2.deposit(100);
+        Portfolio myPortfolio = new Portfolio("Peter Parker", "Blackrock");
+        myPortfolio.add(account1);
+        myPortfolio.add(account2);
+        myPortfolio.add(gold1);
+        myPortfolio.add(jewelry1);
+        myPortfolio.add(house1);
+
+        System.out.printf("The total of your portfolio is $%.2f", myPortfolio.getValue());
+
+        Valuable leastValue = myPortfolio.getLeastValuable();
+
+//
+//        // try to deposit money into both accounts
+//        System.out.println(account1.getValue());
+//        account1.deposit(100);
+//        System.out.println(account1.getValue());
+////        account2.deposit(100);
     }
 }
